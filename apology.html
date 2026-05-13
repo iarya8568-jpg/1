@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sirf Meri Begum Ke Liye</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0000;
+            color: #fff;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Upgraded Container with Neon Border Effect */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(15, 0, 5, 0.85);
+            padding: 50px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(234, 128, 176, 0.4);
+            box-shadow: 0 0 50px rgba(234, 128, 176, 0.3);
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        /* Animated Glowing Line around the card */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, #ea80b0);
+            animation: rotateBorder 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotateBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .inner-bg {
+            position: absolute;
+            inset: 4px;
+            background: #0a0000;
+            border-radius: 26px;
+            z-index: -1;
+        }
+
+        h1 {
+            color: #ea80b0;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ea80b0, 0 0 40px #fff;
+            font-weight: bold;
+        }
+
+        .typewriter {
+            font-size: 1.3rem;
+            min-height: 4em;
+            color: #ffcad4;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ea80b0, #ff3385);
+            color: white;
+            box-shadow: 0 0 20px rgba(234, 128, 176, 0.6);
+        }
+
+        #noBtn {
+            background: #333;
+            color: #999;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        /* Floating Hearts Styling */
+        .heart-click {
+            position: absolute;
+            color: #ff3385;
+            font-size: 20px;
+            pointer-events: none;
+            animation: moveHeart 2s linear forwards;
+        }
+
+        @keyframes moveHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-200px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body onclick="spawnHearts(event)">
+
+    <canvas id="canvas"></canvas>
+
+    <div class="container">
+        <div class="inner-bg"></div>
+        <h1 id="mainHeading">Maaf Kar Do Na...</h1>
+        <div class="typewriter" id="text"></div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="accepted()">Haan, Maaf Kiya ❤️</button>
+            <button id="noBtn" onmouseover="moveNo()">Nahi!</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Typewriter Effect ---
+        const textElement = document.getElementById('text');
+        const message = "Meri pyari Begum, I know maine galti ki hai... Par aapke bina mera dil nahi lagta. Aap meri duniya ho, meri queen ho. Kya aap apne is gunehgaar ko ek mauka aur dogi? I Love You So Much! ❤️";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < message.length) {
+                textElement.innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+        window.onload = typeWriter;
+
+        // --- Click to Heart Burst ---
+        function spawnHearts(e) {
+            for (let j = 0; j < 5; j++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = "❤️";
+                heart.className = 'heart-click';
+                heart.style.left = e.clientX + (Math.random() - 0.5) * 50 + "px";
+                heart.style.top = e.clientY + "px";
+                heart.style.fontSize = Math.random() * 20 + 10 + "px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // --- "No" Button Logic ---
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 50);
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // --- "Yes" Button Action ---
+        function accepted() {
+            document.getElementById('mainHeading').innerHTML = "I Love You Begum! ❤️";
+            document.getElementById('text').innerHTML = "Aapka dil bohot bada hai... Ab hamesha smile karte rehna! 😍";
+            document.querySelector('.buttons').style.display = 'none';
+            // Trigger more hearts
+            for (let k = 0; k < 50; k++) {
+                setTimeout(() => spawnHearts({ clientX: Math.random() * window.innerWidth, clientY: window.innerHeight }), k * 50);
+            }
+        }
+
+        // --- Background Floating Particles ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 4 + 1;
+                this.speedY = Math.random() * 2 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.5;
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < 0) this.y = canvas.height + 10;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(234, 128, 176, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let n = 0; n < 80; n++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        init();
+        animate();
+    </script>
+</body>
+
+</html>
